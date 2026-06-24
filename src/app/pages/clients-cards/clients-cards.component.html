@@ -1,0 +1,69 @@
+<div class="min-h-screen bg-gray-50 px-4 py-8 sm:px-8">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-xl font-semibold text-gray-800">Panel de Monitoreo de Clientes</h1>
+      <button
+        type="button"
+        (click)="toggleEmptyState()"
+        class="text-sm text-blue-600 hover:text-blue-800 hover:underline"
+      >
+        {{ showEmptyState ? 'Mostrar clientes' : 'Probar estado vacío (@empty)' }}
+      </button>
+    </div>
+
+    <!-- Criterio #3: grid responsivo mobile-first con Tailwind -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Criterio #2: @for con track y cláusula @empty -->
+      @for (customer of visibleCustomers; track customer.email) {
+        <article class="bg-white border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+
+          <div class="flex items-center gap-3 mb-4">
+            <img
+              [src]="customer.imageProfile"
+              [alt]="customer.name"
+              class="w-12 h-12 rounded-full object-cover"
+            />
+            <div>
+              <h3 class="font-semibold text-gray-800">{{ customer.name }}</h3>
+              <div class="flex text-amber-400 text-sm leading-none">
+                @for (i of starIndexes; track i) {
+                  <span>{{ i < customer.rating ? '★' : '☆' }}</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 text-sm text-gray-600 mb-4">
+            <p>📞 {{ customer.phone }}</p>
+            <p>✉️ {{ customer.email }}</p>
+            <p>📍 {{ customer.location }}</p>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+            @if (customer.status === 'Disponible') {
+              <span class="text-sm text-gray-400">Sin balance asignado</span>
+            } @else {
+              <span class="text-sm text-gray-700 font-medium">{{ customer.balance | currency }}</span>
+            }
+
+            <span
+              [ngClass]="statusBadgeClasses(customer.status)"
+              class="text-xs font-medium px-2.5 py-1 rounded-full"
+            >
+              {{ customer.status }}
+            </span>
+          </div>
+
+        </article>
+      } @empty {
+        <div class="col-span-full bg-white border border-dashed border-gray-200 rounded-xl p-10 text-center text-gray-400">
+          <p class="font-medium">Aún no hay clientes disponibles</p>
+          <p class="text-sm mt-1">Agrega un nuevo cliente para comenzar a monitorear su actividad.</p>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>

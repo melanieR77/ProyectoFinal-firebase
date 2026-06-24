@@ -1,0 +1,5 @@
+node_modules/
+.angular/
+git_*.txt
+git_*check.txt
+terminal_test.txt
